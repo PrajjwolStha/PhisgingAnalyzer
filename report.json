@@ -1,0 +1,85 @@
+{
+  "file": "suspious.eml",
+  "risk_score": 5,
+  "risk_level": "low",
+  "findings": [
+    {
+      "points": 5,
+      "reason": "URL uses unencrypted HTTP"
+    }
+  ],
+  "analysis": {
+    "headers": {
+      "Delivered-To": "nerduser13@gmail.com",
+      "Received": [
+        "by 2002:a17:505:a6c5:b0:1f1a:b13f:d9d5 with SMTP id qp5csp2980639njc;        Mon, 23 Nov 2026 09:13:58 -0800 (PST)",
+        "from out-17.smtp.github.com (out-17.smtp.github.com. [192.30.252.200])        by mx.google.com with ESMTPS id d75a77b69052e-55d7846ee6esi107040231cf.36.2026.11.23.09.13.58        for <nerduser13@gmail.com>        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);        Mon, 23 Nov 2026 09:13:58 -0800 (PST)",
+        "from github.com (hubbernetes-node-062b3d4.gc-cus-02.github.net [10.154.35.126])\tby smtp.github.com (Postfix) with ESMTPSA id 0742C50179A\tfor <nerduser13@gmail.com>; Mon, 23 Nov 2026 09:13:57 -0800 (PST)"
+      ],
+      "X-Received": "by 2002:a05:622a:5916:b0:536:540f:2ac with SMTP id d75a77b69052e-55d6fd20e55mr226525451cf.32.1795454038401;        Mon, 23 Nov 2026 09:13:58 -0800 (PST)",
+      "ARC-Seal": "i=1; a=rsa-sha256; t=1795454038; cv=none;        d=google.com; s=arc-20260327;        b=cWlUH/E2FR8vNJu0Pocj4/H76nM6s4k8N/yQAE90wNfgRHWdM04MpDPxfjKXhGWROc         e4x8ccF8vVGhRVYae3OL9T7pylJQdHliq5YE2QQ0UK0QCZVVSCU6UQUNK/zi7yIGlrZ+         K1fqcZH+J2fYZPJTrsUI3dOS4/JjzGb8+9rwVkiepQ1X8EeMH62lHDhOvy7kphaEXLp4         bR6qxSKONCn5Y9S5zBFdnPHnJe38x8bR+xu67burQgXa7vEnTgk4EQhGJ7NBnzdpmmbw         CZy3E48AwteU8CNoHhdFDiBxAEoiZvQc/oddrCa75vuiRmZpuJhb4JH3vdhcyke+iMMd         qAJA==",
+      "ARC-Message-Signature": "i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;        h=content-transfer-encoding:mime-version:subject:message-id:to:from         :date:dkim-signature;        bh=SG1m1QiOwLfxOVbJFOfQ+ZJh35NnIdM1yX7tI91Rj9E=;        fh=KB/vqDBYsIBE/WMkzOPRrJssbhwgdUwPWpt96KgG3yE=;        b=IYAOvTjgM+eR+Ct/aI2fupvsvf3pb1weYfTwiArbr3jJEvKCijBVoFwU9hhf0v4mKH         8QNMRaKygbRZcdzsgD9C5nWcxat4amzmMUwuN7fato8vSUAP2PcFHsxB92YRFt4IPS/s         tjWRA4ZrHKungvVinKlUYwST25QeuJl6z/pLHsbAiyxf6qLqZl/jZ9rRkL/GNgtgknIu         0AkpTQh6dgloKtSHmqPbiNC16P/JqmWuPbXdAPHQflXV6SJR8jmz8f1Iq3u+/Q7B6M9g         wGU3gbJLgryk7XhJ5CDxBYiwvk/Gqf2vCYSficD4Zin8jMuF8jrM+SeFcX+PCPJ7lk+v         eWeA==;        dara=google.com",
+      "ARC-Authentication-Results": "i=1; mx.google.com;       dkim=pass header.i=@github.com header.s=pf2026 header.b=E72tvOW5;       spf=pass (google.com: domain of noreply@github.com designates 192.30.252.200 as permitted sender) smtp.mailfrom=noreply@github.com;       dmarc=pass (p=QUARANTINE sp=REJECT dis=NONE) header.from=github.com",
+      "Return-Path": "<noreply@github.com>",
+      "Received-SPF": "pass (google.com: domain of noreply@github.com designates 192.30.252.200 as permitted sender) client-ip=192.30.252.200;",
+      "Authentication-Results": "mx.google.com;       dkim=pass header.i=@github.com header.s=pf2026 header.b=E72tvOW5;       spf=pass (google.com: domain of noreply@github.com designates 192.30.252.200 as permitted sender) smtp.mailfrom=noreply@github.com;       dmarc=pass (p=QUARANTINE sp=REJECT dis=NONE) header.from=github.com",
+      "DKIM-Signature": "v=1; a=rsa-sha256; c=relaxed/relaxed; d=github.com;\ts=pf2026; t=1795454038;\tbh=SG1m1QiOwLfxOVbJFOfQ+ZJh35NnIdM1yX7tI91Rj9E=;\th=Date:From:To:Subject:From;\tb=E72tvOW5s7gc7XW3uTOUql7qdbCwQf0SFEXhqukvXUruCwlOoo5AvW5vsIOygITa4\t +WlPvfy98qGAYxX1XaWrnhwgq0SlqSM1JaOGflECZWjqQjQMTaXIeuHRQjsPq853if\t 7q2dS8PwkGHjjtP3Av1gfX7k/vEjnsrAtclF736t58eib4CX/JXAcbVsOk7Fguctug\t O1RAsY8UKN1C86szPhjmmRyl3pyq9CCMa6dhqN6nKhBhWHJhwlhTRaT/yaKTZNkCrA\t K/LZJh8cRjDCwRIK6il5xb1rK/RGwL25xIbN7RfJirTMo7Vqd4/wBZXCBG4nEEhkDs\t fQPfT/dUj31IQ==",
+      "Date": "Mon, 23 Nov 2026 09:13:57 -0800",
+      "From": "GitHub <noreply@github.com>",
+      "To": "nerduser13-ux <nerduser13@gmail.com>",
+      "Message-ID": "<6b047455a22c4_11c122819754@sharedworker-848fffdcb9-dlpbr.mail>",
+      "Subject": "[GitHub] Arena AI Coding Agent is requesting updated permissions",
+      "Mime-Version": "1.0",
+      "Content-Type": "multipart/alternative; boundary=\"--==_mimepart_6b047455a1631_11c122819634\"; charset=\"UTF-8\"",
+      "Content-Transfer-Encoding": "7bit",
+      "X-Auto-Response-Suppress": "All"
+    },
+    "sender": "noreply@github.com",
+    "urls": [
+      "https://github.com/settings/installations/166222190/permissions/update",
+      "https://github.com/settings/installations",
+      "https://support.github.com/contact?tags=dotcom-integrations",
+      "http://www.w3.org/TR/html4/loose.dtd",
+      "https://github.githubassets.com/assets/footer-octocat-bf8234ab9a78.png"
+    ],
+    "ips": [
+      "192.30.252.200"
+    ],
+    "attachments": [],
+    "body_preview": "A GitHub App, Arena AI Coding Agent, installed on your account is requesting updated permissions.\n\nVisit https://github.com/settings/installations/166222190/permissions/update to review and accept or ignore these permissions.\n\nYou may choose to ignore this request. If you do, Arena AI Coding Agent will retain its current permissions.\n\nYou can view pending requests by viewing your Apps settings page.\nhttps://github.com/settings/installations\n\nIf you run into problems, please contact support by vi"
+  },
+  "threat_intelligence": {
+    "virustotal_urls": [
+      {
+        "url": "https://github.com/settings/installations/166222190/permissions/update",
+        "error": "HTTP 404"
+      },
+      {
+        "url": "https://github.com/settings/installations",
+        "malicious": 0,
+        "suspicious": 0,
+        "reputation": 0
+      },
+      {
+        "url": "https://support.github.com/contact?tags=dotcom-integrations",
+        "malicious": 0,
+        "suspicious": 0,
+        "reputation": 0
+      },
+      {
+        "url": "http://www.w3.org/TR/html4/loose.dtd",
+        "malicious": 0,
+        "suspicious": 0,
+        "reputation": 9
+      },
+      {
+        "url": "https://github.githubassets.com/assets/footer-octocat-bf8234ab9a78.png",
+        "malicious": 0,
+        "suspicious": 0,
+        "reputation": 0
+      }
+    ],
+    "virustotal_files": [],
+    "abuseipdb": []
+  }
+}

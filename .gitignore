@@ -1,0 +1,4 @@
+.env
+.vt_usage.json
+__pycache__/
+suspious.eml
